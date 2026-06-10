@@ -40,7 +40,7 @@ A plataforma resolve isso criando uma **ponte digital** entre dois lados:
 
 | Quem anuncia | Quem consome |
 |---|---|
-| Padarias, mercados, restaurantes | Consumidores individuais |
+| Padarias, mercados, restaurantes... | Consumidores individuais |
 | Publicam "lotes" de alimentos com desconto | Reservam e retiram no estabelecimento |
 | Gerenciam estoque excedente | Economizam e contribuem com o meio ambiente |
 
@@ -312,8 +312,6 @@ O SobraZero possui uma suíte completa de testes automatizados implementada com 
 
 ### Por que testamos software?
 
-> *"Tudo o que consumimos no dia a dia é testado antes de chegar às prateleiras."*
-> — Prof. David Wilber Silva Daltro
 
 Testes de software são de **natureza destrutiva** — o objetivo é encontrar falhas antes que o usuário as encontre. No SobraZero, os testes garantem que regras de negócio críticas (como "um lote não pode ser reservado duas vezes") funcionam corretamente mesmo após mudanças no código.
 
@@ -331,8 +329,6 @@ O que testamos:
 ✓ Middleware de autenticação
 ```
 
-> **Analogia:** É como testar cada peça de um carro separadamente antes de montar o motor.
-
 #### 🟠 Testes de Integração (CT-I01 a CT-I22)
 Testam se os **módulos se comunicam corretamente** — Frontend → API → Banco.
 
@@ -341,11 +337,9 @@ O que testamos:
 ✓ Fluxo completo de cadastro e login
 ✓ Criação de lotes com autenticação
 ✓ Reserva e cancelamento de lotes
-✓ Controle de acesso (consumidor não cria lote; estabelecimento não reserva)
+✓ Controle de acesso (consumidor não cria lote e estabelecimento não reserva)
 ✓ Favoritos com toggle
 ```
-
-> **Analogia:** É como testar o motor completo antes de colocar no carro.
 
 #### 🟣 Testes de Regressão (CT-R01 a CT-R04)
 **Reexecutam cenários críticos** após mudanças no sistema para garantir que nada quebrou.
@@ -358,7 +352,6 @@ O que testamos:
 ✓ Soft delete preserva dados sem expô-los publicamente
 ```
 
-> **Analogia:** Após trocar o pneu, você verifica se o freio, a direção e o motor ainda funcionam.
 
 ### Arquitetura dos Testes
 
@@ -372,7 +365,7 @@ backend/
 ```
 
 **Por que banco em memória nos testes?**
-Usamos `new DatabaseSync(':memory:')` (SQLite em memória) para que cada execução de teste comece com um banco limpo e vazio. Isso garante que os testes são:
+Usamos em memória para que cada execução de teste comece com um banco limpo e vazio. Isso garante que os testes são:
 - **Reproduzíveis** — sempre dão o mesmo resultado
 - **Isolados** — um teste não interfere no outro
 - **Rápidos** — não há I/O de disco
