@@ -7,6 +7,13 @@ import './DashboardEstabelecimento.css';
 
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
+function formatDateShort(str) {
+  const d = new Date(str);
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })
+    + ' às '
+    + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+
 export default function DashboardEstabelecimento() {
   const { usuario, logout } = useAuth();
   const navigate = useNavigate();
@@ -14,6 +21,8 @@ export default function DashboardEstabelecimento() {
   const [stats, setStats] = useState({ lotes_ativos: 0, reservas_hoje: 0 });
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState(null);
+  const [reservaModal, setReservaModal] = useState(null);
+  const [reservaLoading, setReservaLoading] = useState(false);
 
   useEffect(() => {
     Promise.all([
@@ -28,6 +37,19 @@ export default function DashboardEstabelecimento() {
       .finally(() => setLoading(false));
   }, []);
 
+  async function handleVerReserva(loteId, e) {
+    e.stopPropagation();
+    setReservaLoading(true);
+    try {
+      const data = await api.get(`/api/lotes/${loteId}/reserva`);
+      setReservaModal(data);
+    } catch (err) {
+      setToast({ message: err.message, type: 'error' });
+    } finally {
+      setReservaLoading(false);
+    }
+  }
+
   const statusLabel = { disponivel: 'Disponível', reservado: 'Reservado', encerrado: 'Encerrado' };
   const statusClass = { disponivel: 'badge-green', reservado: 'badge-orange', encerrado: 'badge-gray' };
 
@@ -38,7 +60,16 @@ export default function DashboardEstabelecimento() {
           <h2 className="dash-greeting">Olá, {usuario?.nome}! 👋</h2>
           <p className="dash-subtitle">Gerencie seus lotes</p>
         </div>
-        <button className="dash-sair" onClick={() => { logout(); navigate('/'); }}>Sair</button>
+        <div className="dash-header-actions">
+          <button
+            className="dash-edit-btn"
+            onClick={() => navigate('/estabelecimento/editar-perfil')}
+            title="Editar perfil"
+          >
+            <EditIcon />
+          </button>
+          <button className="dash-sair" onClick={() => { logout(); navigate('/'); }}>Sair</button>
+        </div>
       </header>
 
       <div className="dash-content">
@@ -72,7 +103,11 @@ export default function DashboardEstabelecimento() {
         ) : (
           <div className="dash-lotes-list">
             {lotes.map(lote => (
-              <div key={lote.id} className="dash-lote-card">
+              <div
+                key={lote.id}
+                className="dash-lote-card dash-lote-card-clickable"
+                onClick={() => navigate(`/estabelecimento/editar-lote/${lote.id}`)}
+              >
                 <div className="dash-lote-img">
                   {lote.imagem_url
                     ? <img src={`${BASE}${lote.imagem_url}`} alt={lote.titulo} />
@@ -84,16 +119,67 @@ export default function DashboardEstabelecimento() {
                   <p className="dash-lote-preco">R$ {Number(lote.preco).toFixed(2)}</p>
                   <p className="dash-lote-horario">Até {lote.horario_limite}</p>
                 </div>
-                <span className={`status-badge ${statusClass[lote.status]}`}>
-                  {statusLabel[lote.status]}
-                </span>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
+                  <span className={`status-badge ${statusClass[lote.status]}`}>
+                    {statusLabel[lote.status]}
+                  </span>
+                  {lote.status === 'reservado' && (
+                    <button
+                      className="ver-reserva-btn"
+                      onClick={e => handleVerReserva(lote.id, e)}
+                      disabled={reservaLoading}
+                    >
+                      Ver reserva →
+                    </button>
+                  )}
+                  {lote.status !== 'reservado' && (
+                    <span className="edit-hint">Editar →</span>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         )}
       </div>
 
+      {reservaModal && (
+        <div className="reserva-modal-overlay" onClick={() => setReservaModal(null)}>
+          <div className="reserva-modal" onClick={e => e.stopPropagation()}>
+            <button className="reserva-modal-close" onClick={() => setReservaModal(null)}>×</button>
+            <h4 className="reserva-modal-title">Informações da Reserva</h4>
+            <div className="reserva-modal-item">
+              <span>👤</span>
+              <div>
+                <p className="reserva-modal-label">Reservado por</p>
+                <p className="reserva-modal-value">{reservaModal.consumidor.nome}</p>
+              </div>
+            </div>
+            <div className="reserva-modal-item">
+              <span>📧</span>
+              <div>
+                <p className="reserva-modal-label">E-mail</p>
+                <p className="reserva-modal-value">{reservaModal.consumidor.email}</p>
+              </div>
+            </div>
+            <div className="reserva-modal-item">
+              <span>📅</span>
+              <div>
+                <p className="reserva-modal-label">Data da reserva</p>
+                <p className="reserva-modal-value">{formatDateShort(reservaModal.criado_em)}</p>
+              </div>
+            </div>
+            <button className="btn-primary" style={{ marginTop: 8 }} onClick={() => setReservaModal(null)}>
+              Fechar
+            </button>
+          </div>
+        </div>
+      )}
+
       {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
     </div>
   );
+}
+
+function EditIcon() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" /></svg>;
 }

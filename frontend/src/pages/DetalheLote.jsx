@@ -109,7 +109,14 @@ export default function DetalheLote() {
 
         <div className="detalhe-estab">
           <div>
-            <p className="estab-nome">{lote.nome_estabelecimento}</p>
+            <p className="estab-nome">
+              <span
+                className="estab-nome-link"
+                onClick={() => navigate(`/estabelecimento/${lote.estabelecimento_id}`)}
+              >
+                {lote.nome_estabelecimento}
+              </span>
+            </p>
             <p className="estab-horario">Recolha até {lote.horario_limite}</p>
           </div>
           <span className="estab-dist">1.0 km</span>
@@ -167,9 +174,9 @@ export default function DetalheLote() {
 }
 
 function BackIcon() {
-  return <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>;
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" /></svg>;
 }
 
 function BookmarkIcon() {
-  return <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>;
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" /></svg>;
 }

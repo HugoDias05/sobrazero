@@ -188,3 +188,130 @@
 .badge-green { background: #DCFCE7; color: #16A34A; }
 .badge-orange { background: #FEF3C7; color: #D97706; }
 .badge-gray { background: #F3F4F6; color: #6B7280; }
+
+.dash-lote-card-clickable {
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.dash-lote-card-clickable:active {
+  transform: scale(0.98);
+}
+
+.dash-lote-card-clickable:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.edit-hint {
+  font-size: 11px;
+  color: #22C55E;
+  font-weight: 600;
+}
+
+.dash-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dash-edit-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dash-edit-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.ver-reserva-btn {
+  background: none;
+  border: none;
+  color: #22C55E;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.reserva-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.reserva-modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reserva-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #6B7280;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reserva-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.reserva-modal-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.reserva-modal-item span {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.reserva-modal-label {
+  font-size: 11px;
+  color: #6B7280;
+  margin: 0 0 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.reserva-modal-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}

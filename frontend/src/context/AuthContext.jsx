@@ -26,6 +26,12 @@ export function AuthProvider({ children }) {
     setUsuario(userData);
   }
 
+  function updateUsuario(token, userData) {
+    localStorage.setItem('szToken', token);
+    localStorage.setItem('szUsuario', JSON.stringify(userData));
+    setUsuario(userData);
+  }
+
   function logout() {
     localStorage.removeItem('szToken');
     localStorage.removeItem('szUsuario');
@@ -33,7 +39,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ usuario, login, logout, loading }}>
+    <AuthContext.Provider value={{ usuario, login, updateUsuario, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );

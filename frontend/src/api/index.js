@@ -24,5 +24,8 @@ async function request(method, path, body, isFormData = false) {
 export const api = {
   get: (path) => request('GET', path),
   post: (path, body) => request('POST', path, body),
+  put: (path, body) => request('PUT', path, body),
+  putForm: (path, formData) => request('PUT', path, formData, true),
   postForm: (path, formData) => request('POST', path, formData, true),
+  del: (path) => request('DELETE', path),
 };

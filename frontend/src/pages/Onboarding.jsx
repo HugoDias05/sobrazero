@@ -6,14 +6,19 @@ export default function Onboarding() {
 
   return (
     <div className="onboarding-container">
+      {/*
+        ⚠️ IMAGEM PENDENTE — Onboarding
+        Coloque uma foto de alimentos/vegetais frescos aqui.
+        Caminho esperado: frontend/public/onboarding-bg.jpg
+        Especificações: JPG ou PNG, mínimo 800x600px, orientação retrato.
+        Para ativar: substitua o background-color pelo background-image abaixo:
+        backgroundImage: 'url(/onboarding-bg.jpg)'
+      */}
       <div className="onboarding-hero">
         <div className="onboarding-overlay" />
         <div className="onboarding-hero-content">
           <h1 className="onboarding-title">Alimentos de qualidade por preços acessíveis.</h1>
           <div className="onboarding-dots">
-            <span className="dot active" />
-            <span className="dot" />
-            <span className="dot" />
           </div>
         </div>
       </div>

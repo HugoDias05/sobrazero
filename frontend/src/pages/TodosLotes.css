@@ -1,0 +1,184 @@
+.todos-lotes-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #F9FAFB;
+  padding-bottom: 40px;
+}
+
+.todos-lotes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 56px 20px 12px;
+  background: #fff;
+}
+
+.todos-lotes-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 2px;
+}
+
+.todos-lotes-count {
+  font-size: 12px;
+  color: #6B7280;
+  margin: 0;
+}
+
+.todos-lotes-search-row {
+  padding: 12px 20px;
+  background: #fff;
+}
+
+.todos-lotes-cats {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px;
+  overflow-x: auto;
+  background: #fff;
+  scrollbar-width: none;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.todos-lotes-cats::-webkit-scrollbar { display: none; }
+
+.cat-pill {
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1.5px solid #E5E7EB;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.cat-pill-ativa {
+  background: #22C55E;
+  border-color: #22C55E;
+  color: #fff;
+}
+
+.todos-lotes-content {
+  padding: 16px 20px;
+}
+
+.todos-lotes-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 0;
+  gap: 8px;
+}
+
+.todos-lotes-empty span { font-size: 36px; }
+
+.todos-lotes-empty p {
+  color: #6B7280;
+  font-size: 14px;
+  text-align: center;
+  margin: 0;
+}
+
+/* Reuse Feed card styles */
+.lotes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.lote-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  transition: transform 0.15s;
+}
+
+.lote-card:active { transform: scale(0.97); }
+
+.lote-img {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.lote-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lote-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #22C55E, #16A34A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.lote-card-info {
+  padding: 10px 12px 12px;
+}
+
+.lote-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lote-card-estab {
+  font-size: 11px;
+  color: #6B7280;
+  margin: 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lote-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lote-card-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #22C55E;
+}
+
+.lote-card-cat {
+  font-size: 10px;
+  color: #16A34A;
+  background: #DCFCE7;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.lote-skeleton {
+  background: #F3F4F6;
+  border-radius: 16px;
+  aspect-ratio: 0.85;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

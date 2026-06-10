@@ -50,6 +50,17 @@ db.exec(`
   );
 `);
 
+// Adicionar colunas novas sem quebrar banco existente
+try { db.exec('ALTER TABLE usuarios ADD COLUMN descricao TEXT'); } catch {}
+try { db.exec('ALTER TABLE usuarios ADD COLUMN foto_url TEXT'); } catch {}
+try { db.exec('ALTER TABLE usuarios ADD COLUMN endereco TEXT'); } catch {}
+try { db.exec('ALTER TABLE usuarios ADD COLUMN bairro TEXT'); } catch {}
+try { db.exec('ALTER TABLE usuarios ADD COLUMN cidade TEXT'); } catch {}
+try { db.exec('ALTER TABLE usuarios ADD COLUMN categoria TEXT'); } catch {}
+try { db.exec('ALTER TABLE usuarios ADD COLUMN latitude REAL'); } catch {}
+try { db.exec('ALTER TABLE usuarios ADD COLUMN longitude REAL'); } catch {}
+try { db.exec("ALTER TABLE lotes ADD COLUMN categoria TEXT DEFAULT 'Outro'"); } catch {}
+
 function seed() {
   const count = db.prepare('SELECT COUNT(*) as c FROM usuarios').get();
   if (count.c > 0) return;
@@ -57,35 +68,45 @@ function seed() {
   const senhaHash = bcrypt.hashSync('123456', 10);
 
   const estab = db.prepare(
-    'INSERT INTO usuarios (nome, email, senha, tipo) VALUES (?, ?, ?, ?)'
-  ).run('Padaria Boa Massa', 'padaria@sobrazero.com', senhaHash, 'estabelecimento');
+    `INSERT INTO usuarios (nome, email, senha, tipo, endereco, bairro, cidade, categoria, latitude, longitude)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  ).run(
+    'Padaria Boa Massa', 'padaria@sobrazero.com', senhaHash, 'estabelecimento',
+    'Rua da Aurora, 452', 'Boa Vista', 'Recife', 'Padaria', -8.0631, -34.8711
+  );
 
   db.prepare(
     'INSERT INTO usuarios (nome, email, senha, tipo) VALUES (?, ?, ?, ?)'
   ).run('James', 'consumidor@sobrazero.com', senhaHash, 'consumidor');
 
   db.prepare(
-    `INSERT INTO lotes (titulo, descricao, itens, preco, horario_limite, estabelecimento_id)
-     VALUES (?, ?, ?, ?, ?, ?)`
+    `INSERT INTO lotes (titulo, descricao, itens, preco, horario_limite, estabelecimento_id, categoria)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`
   ).run(
     'Kit Padaria do Dia',
     'Sortido fresquinho do dia com pães artesanais, salgados e doces.',
     JSON.stringify(['10 pães', '3 salgados grandes', '2 doces']),
-    12.90,
-    '19:00',
-    estab.lastInsertRowid
+    12.90, '19:00', estab.lastInsertRowid, 'Padaria'
   );
 
   db.prepare(
-    `INSERT INTO lotes (titulo, descricao, itens, preco, horario_limite, estabelecimento_id)
-     VALUES (?, ?, ?, ?, ?, ?)`
+    `INSERT INTO lotes (titulo, descricao, itens, preco, horario_limite, estabelecimento_id, categoria)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`
   ).run(
     'Frutas para 2 dias',
     'Mix de frutas frescas selecionadas, perfeitas para consumo imediato.',
     JSON.stringify(['Bananas', 'Laranjas', 'Maçãs']),
-    10.00,
-    '18:00',
-    estab.lastInsertRowid
+    10.00, '18:00', estab.lastInsertRowid, 'Hortifruti'
+  );
+
+  db.prepare(
+    `INSERT INTO lotes (titulo, descricao, itens, preco, horario_limite, estabelecimento_id, categoria)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`
+  ).run(
+    'Cesta Básica',
+    'Itens essenciais para a semana com qualidade e economia.',
+    JSON.stringify(['Arroz 1kg', 'Feijão 500g', 'Óleo 500ml', 'Macarrão 500g']),
+    18.00, '20:00', estab.lastInsertRowid, 'Mercado'
   );
 
   console.log('✅ Seed concluído.');

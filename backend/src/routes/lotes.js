@@ -1,6 +1,7 @@
 const router = require('express').Router();
 const multer = require('multer');
 const path = require('path');
+const fs = require('fs');
 const db = require('../database');
 const auth = require('../middleware/auth');
 
@@ -13,14 +14,20 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 router.get('/', (req, res) => {
-  const lotes = db.prepare(`
-    SELECT l.*, u.nome AS nome_estabelecimento
+  const { categoria } = req.query;
+  let query = `
+    SELECT l.*, u.nome AS nome_estabelecimento, u.latitude, u.longitude
     FROM lotes l
     JOIN usuarios u ON u.id = l.estabelecimento_id
     WHERE l.status = 'disponivel'
-    ORDER BY l.criado_em DESC
-  `).all();
-  res.json(lotes);
+  `;
+  const params = [];
+  if (categoria) {
+    query += ' AND l.categoria = ?';
+    params.push(categoria);
+  }
+  query += ' ORDER BY l.criado_em DESC';
+  res.json(db.prepare(query).all(...params));
 });
 
 router.get('/favoritos/meus', auth, (req, res) => {
@@ -28,7 +35,7 @@ router.get('/favoritos/meus', auth, (req, res) => {
     return res.status(403).json({ error: 'Apenas consumidores podem ver favoritos.' });
   }
   const lotes = db.prepare(`
-    SELECT l.*, u.nome AS nome_estabelecimento
+    SELECT l.*, u.nome AS nome_estabelecimento, u.latitude, u.longitude
     FROM favoritos f
     JOIN lotes l ON l.id = f.lote_id
     JOIN usuarios u ON u.id = l.estabelecimento_id
@@ -82,9 +89,38 @@ router.get('/minhas-reservas', auth, (req, res) => {
   res.json(reservas);
 });
 
+router.get('/:id/reserva', auth, (req, res) => {
+  if (req.user.tipo !== 'estabelecimento') {
+    return res.status(403).json({ error: 'Acesso negado.' });
+  }
+  const lote = db.prepare('SELECT * FROM lotes WHERE id = ?').get(req.params.id);
+  if (!lote) return res.status(404).json({ error: 'Lote não encontrado.' });
+  if (lote.estabelecimento_id !== req.user.id) return res.status(403).json({ error: 'Acesso negado.' });
+
+  const reserva = db.prepare(`
+    SELECT r.id, r.criado_em, c.id as consumidor_id, c.nome as consumidor_nome, c.email as consumidor_email
+    FROM reservas r
+    JOIN usuarios c ON c.id = r.consumidor_id
+    WHERE r.lote_id = ?
+    ORDER BY r.criado_em DESC LIMIT 1
+  `).get(req.params.id);
+
+  if (!reserva) return res.status(404).json({ error: 'Nenhuma reserva encontrada para este lote.' });
+  res.json({
+    id: reserva.id,
+    criado_em: reserva.criado_em,
+    consumidor: {
+      id: reserva.consumidor_id,
+      nome: reserva.consumidor_nome,
+      email: reserva.consumidor_email,
+    },
+  });
+});
+
 router.get('/:id', (req, res) => {
   const lote = db.prepare(`
-    SELECT l.*, u.nome AS nome_estabelecimento, u.email AS email_estabelecimento
+    SELECT l.*, u.nome AS nome_estabelecimento, u.email AS email_estabelecimento,
+           u.latitude, u.longitude
     FROM lotes l
     JOIN usuarios u ON u.id = l.estabelecimento_id
     WHERE l.id = ?
@@ -97,7 +133,7 @@ router.post('/', auth, upload.single('imagem'), (req, res) => {
   if (req.user.tipo !== 'estabelecimento') {
     return res.status(403).json({ error: 'Apenas estabelecimentos podem criar lotes.' });
   }
-  const { titulo, descricao, itens, preco, horario_limite } = req.body;
+  const { titulo, descricao, itens, preco, horario_limite, categoria } = req.body;
   if (!titulo || !itens || !preco || !horario_limite) {
     return res.status(400).json({ error: 'Campos obrigatórios faltando.' });
   }
@@ -114,12 +150,73 @@ router.post('/', auth, upload.single('imagem'), (req, res) => {
   const imagem_url = req.file ? `/uploads/${req.file.filename}` : null;
 
   const result = db.prepare(
-    `INSERT INTO lotes (titulo, descricao, itens, preco, horario_limite, imagem_url, estabelecimento_id)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`
-  ).run(titulo, descricao || '', itensArray, parseFloat(preco), horario_limite, imagem_url, req.user.id);
+    `INSERT INTO lotes (titulo, descricao, itens, preco, horario_limite, imagem_url, estabelecimento_id, categoria)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+  ).run(titulo, descricao || '', itensArray, parseFloat(preco), horario_limite, imagem_url, req.user.id, categoria || 'Outro');
 
   const lote = db.prepare('SELECT * FROM lotes WHERE id = ?').get(result.lastInsertRowid);
   res.status(201).json(lote);
+});
+
+router.put('/:id', auth, upload.single('imagem'), (req, res) => {
+  if (req.user.tipo !== 'estabelecimento') {
+    return res.status(403).json({ error: 'Acesso negado.' });
+  }
+  const lote = db.prepare('SELECT * FROM lotes WHERE id = ?').get(req.params.id);
+  if (!lote) return res.status(404).json({ error: 'Lote não encontrado.' });
+  if (lote.estabelecimento_id !== req.user.id) {
+    return res.status(403).json({ error: 'Acesso negado.' });
+  }
+
+  const { titulo, descricao, itens, preco, horario_limite, categoria } = req.body;
+
+  let imagem_url = lote.imagem_url;
+  if (req.file) {
+    if (lote.imagem_url) {
+      try { fs.unlinkSync(path.join(__dirname, '..', '..', lote.imagem_url)); } catch {}
+    }
+    imagem_url = `/uploads/${req.file.filename}`;
+  }
+
+  let itensProcessed = lote.itens;
+  if (itens) {
+    try {
+      itensProcessed = typeof itens === 'string' && itens.startsWith('[')
+        ? itens
+        : JSON.stringify(itens.split('\n').map(s => s.trim()).filter(Boolean));
+    } catch {
+      itensProcessed = JSON.stringify([itens]);
+    }
+  }
+
+  db.prepare(
+    `UPDATE lotes SET titulo=?, descricao=?, itens=?, preco=?, horario_limite=?, imagem_url=?, categoria=?
+     WHERE id=?`
+  ).run(
+    titulo || lote.titulo,
+    descricao !== undefined ? descricao : lote.descricao,
+    itensProcessed,
+    preco ? parseFloat(preco) : lote.preco,
+    horario_limite || lote.horario_limite,
+    imagem_url,
+    categoria || lote.categoria,
+    req.params.id
+  );
+
+  res.json(db.prepare('SELECT * FROM lotes WHERE id = ?').get(req.params.id));
+});
+
+router.delete('/:id', auth, (req, res) => {
+  if (req.user.tipo !== 'estabelecimento') {
+    return res.status(403).json({ error: 'Acesso negado.' });
+  }
+  const lote = db.prepare('SELECT * FROM lotes WHERE id = ?').get(req.params.id);
+  if (!lote) return res.status(404).json({ error: 'Lote não encontrado.' });
+  if (lote.estabelecimento_id !== req.user.id) {
+    return res.status(403).json({ error: 'Acesso negado.' });
+  }
+  db.prepare("UPDATE lotes SET status = 'encerrado' WHERE id = ?").run(req.params.id);
+  res.json({ message: 'Lote encerrado com sucesso.' });
 });
 
 router.post('/:id/reservar', auth, (req, res) => {

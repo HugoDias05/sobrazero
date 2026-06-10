@@ -1,0 +1,187 @@
+.detalhe-reserva-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #fff;
+  padding-bottom: 40px;
+}
+
+.detalhe-reserva-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.spinner-green {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #E5E7EB;
+  border-top-color: #22C55E;
+  border-radius: 50%;
+  animation: dr-spin 0.8s linear infinite;
+}
+
+@keyframes dr-spin {
+  to { transform: rotate(360deg); }
+}
+
+.detalhe-reserva-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 56px 24px 16px;
+}
+
+.dr-lote-img {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.dr-lote-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dr-lote-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #22C55E, #16A34A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.5);
+}
+
+.dr-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dr-titulo-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dr-titulo {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  flex: 1;
+  line-height: 1.2;
+}
+
+.dr-preco {
+  font-size: 22px;
+  font-weight: 800;
+  color: #22C55E;
+  flex-shrink: 0;
+}
+
+.dr-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+
+.dr-badge-green {
+  background: #DCFCE7;
+  color: #16A34A;
+}
+
+.dr-badge-gray {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+
+.dr-section {
+  background: #F9FAFB;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.dr-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #374151;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+}
+
+.dr-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dr-info-list p {
+  font-size: 14px;
+  color: #374151;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.dr-itens {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dr-itens li {
+  font-size: 14px;
+  color: #374151;
+}
+
+.dr-estab-nome {
+  font-size: 16px;
+  font-weight: 700;
+  color: #22C55E;
+  text-decoration: underline;
+  text-decoration-color: rgba(34,197,94,0.4);
+  cursor: pointer;
+  margin: 0 0 6px;
+}
+
+.dr-estab-end {
+  font-size: 13px;
+  color: #6B7280;
+  margin: 0;
+}
+
+.dr-cancelar-btn {
+  width: 100%;
+  height: 52px;
+  background: #fff;
+  border: 2px solid #EF4444;
+  border-radius: 9999px;
+  color: #EF4444;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.dr-cancelar-btn:hover {
+  background: #FEF2F2;
+}
+
+.dr-cancelar-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

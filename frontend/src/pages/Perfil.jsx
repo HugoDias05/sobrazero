@@ -5,6 +5,8 @@ import { useAuth } from '../context/AuthContext';
 import BottomNav from '../components/BottomNav';
 import './Perfil.css';
 
+const BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+
 export default function Perfil() {
   const { usuario, logout } = useAuth();
   const navigate = useNavigate();
@@ -12,7 +14,7 @@ export default function Perfil() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get('/api/lotes/minhas-reservas')
+    api.get('/api/reservas/minhas')
       .then(setReservas)
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -26,9 +28,14 @@ export default function Perfil() {
   const inicial = usuario?.nome?.charAt(0).toUpperCase() || '?';
 
   return (
-    <div className="perfil-container">
+    <div className="perfil-page-container">
       <div className="perfil-header">
-        <div className="perfil-avatar">{inicial}</div>
+        <div className="perfil-avatar-wrap">
+          {usuario?.foto_url
+            ? <img src={`${BASE}${usuario.foto_url}`} alt={usuario.nome} className="perfil-avatar-img" />
+            : <div className="perfil-avatar">{inicial}</div>
+          }
+        </div>
         <h2 className="perfil-nome">{usuario?.nome}</h2>
         <p className="perfil-email">{usuario?.email}</p>
       </div>
@@ -53,14 +60,20 @@ export default function Perfil() {
           ) : (
             <div className="reservas-list">
               {reservas.map(r => (
-                <div key={r.id} className="reserva-card">
+                <div
+                  key={r.id}
+                  className="reserva-card reserva-card-clickable"
+                  onClick={() => navigate(`/reserva/${r.id}`)}
+                >
                   <div className="reserva-info">
-                    <p className="reserva-titulo">{r.titulo}</p>
-                    <p className="reserva-estab">{r.nome_estabelecimento}</p>
+                    <p className="reserva-titulo">{r.lote.titulo}</p>
+                    <p className="reserva-estab">{r.estabelecimento.nome}</p>
                   </div>
                   <div className="reserva-right">
-                    <span className="reserva-preco">R$ {Number(r.preco).toFixed(2)}</span>
-                    <span className="reserva-badge">Reservado</span>
+                    <span className="reserva-preco">R$ {Number(r.lote.preco).toFixed(2)}</span>
+                    <span className={`reserva-badge ${r.lote.status === 'encerrado' ? 'reserva-badge-gray' : ''}`}>
+                      {r.lote.status === 'encerrado' ? 'Encerrado' : 'Reservado'}
+                    </span>
                   </div>
                 </div>
               ))}
@@ -71,11 +84,11 @@ export default function Perfil() {
         <section className="perfil-section">
           <h4 className="section-heading">Configurações</h4>
           <div className="config-list">
-            <button className="config-item">
+            <button className="config-item" onClick={() => navigate('/perfil/editar')}>
               <span>Editar Perfil</span>
               <ChevronIcon />
             </button>
-            <button className="config-item">
+            <button className="config-item" onClick={() => navigate('/perfil/alterar-senha')}>
               <span>Alterar Senha</span>
               <ChevronIcon />
             </button>
@@ -94,5 +107,5 @@ export default function Perfil() {
 }
 
 function ChevronIcon() {
-  return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>;
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>;
 }
