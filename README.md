@@ -551,15 +551,16 @@ Perguntas que o professor pode fazer — e as respostas prontas:
 
 ---
 
-## 👥 Equipa
+## 👥 Equipe
 
 Projeto desenvolvido para as disciplinas de **Desenvolvimento de Software** e **Teste de Software** — UNINASSAU.
 
-| Membro | Função |
-|---|---|
-| [Nome] | [Função] |
-| [Nome] | [Função] |
-| [Nome] | [Função] |
+
+#### Hugo Duarte Dias
+#### Caio Gomes Ferrão D'avila 
+#### Ítalo Waldecy Pereira dos Santos 
+#### Caetano Mesquita Londres 
+#### Hélio Gomes Cunha 
 
 ---
 
