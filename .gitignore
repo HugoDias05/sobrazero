@@ -1,0 +1,28 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (nunca commitar)
+.env
+
+# Banco de dados gerado
+backend/sobrazero.db
+backend/sobrazero.db-shm
+backend/sobrazero.db-wal
+
+# Claude Code (interno)
+.claude/
+
+# Build do frontend
+frontend/dist/
+
+# Uploads de imagens (gerados em runtime)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

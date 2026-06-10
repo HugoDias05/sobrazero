@@ -1,0 +1,310 @@
+.feed-container {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #F9FAFB;
+  min-height: 100vh;
+}
+
+.feed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 52px 20px 16px;
+  background: #fff;
+}
+
+.feed-location {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.feed-location-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.feed-location-label {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.feed-location-addr {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.notification-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #E5E7EB;
+  background: #fff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #374151;
+}
+
+.notif-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: #EF4444;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+}
+
+.feed-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: #fff;
+}
+
+.feed-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #F3F4F6;
+  border-radius: 12px;
+  padding: 0 14px;
+  height: 46px;
+}
+
+.feed-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: #374151;
+  outline: none;
+}
+
+.filter-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid #E5E7EB;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #374151;
+}
+
+.feed-banner {
+  margin: 16px 20px;
+  background: linear-gradient(135deg, #22C55E, #16A34A);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.banner-subtitle {
+  font-size: 12px;
+  opacity: 0.85;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.banner-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 14px;
+  line-height: 1.3;
+}
+
+.banner-btn {
+  background: #fff;
+  color: #16A34A;
+  border: none;
+  border-radius: 9999px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.banner-emoji {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.feed-section {
+  padding: 0 20px 16px;
+}
+
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin: 16px 0 14px;
+}
+
+.section-link {
+  font-size: 13px;
+  color: #22C55E;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.categorias-scroll {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.categorias-scroll::-webkit-scrollbar { display: none; }
+
+.categoria-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.categoria-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #F0FDF4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  border: 1.5px solid #DCFCE7;
+}
+
+.categoria-item span {
+  font-size: 12px;
+  color: #374151;
+  font-weight: 500;
+}
+
+.lotes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.lote-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  transition: transform 0.15s;
+}
+
+.lote-card:active { transform: scale(0.97); }
+
+.lote-img {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.lote-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lote-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #22C55E, #16A34A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.lote-card-info {
+  padding: 10px 12px 12px;
+}
+
+.lote-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lote-card-estab {
+  font-size: 11px;
+  color: #6B7280;
+  margin: 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lote-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lote-card-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #22C55E;
+}
+
+.lote-card-dist {
+  font-size: 11px;
+  color: #9CA3AF;
+}
+
+.lote-skeleton {
+  background: #F3F4F6;
+  border-radius: 16px;
+  aspect-ratio: 0.85;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.empty-msg {
+  text-align: center;
+  color: #6B7280;
+  font-size: 15px;
+  padding: 32px 0;
+}
